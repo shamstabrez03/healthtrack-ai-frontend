@@ -15,6 +15,7 @@ import ReportsPage from './pages/ReportsPage';
 import ReportDetailPage from './pages/ReportDetailPage';
 import TrendsPage from './pages/TrendsPage';
 import ChatPage from './pages/ChatPage';
+import CareFinderPage from './pages/CareFinderPage';
 import FamilyPage from './pages/FamilyPage';
 import SettingsPage from './pages/SettingsPage';
 
@@ -93,6 +94,7 @@ function ProtectedLayout() {
           <Route path="/reports/:id" element={<ReportDetailPage />} />
           <Route path="/trends" element={<TrendsPage />} />
           <Route path="/chat" element={<ChatPage />} />
+          <Route path="/care" element={<CareFinderPage />} />
           <Route path="/family" element={<FamilyPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

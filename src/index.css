@@ -1275,6 +1275,53 @@ html, body {
   min-width: 240px;
 }
 
+.care-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.care-spec-pill:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.care-spec-pill.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.care-spec-pill.urgent.active {
+  border-color: var(--status-urgent);
+  background: var(--status-urgent);
+  color: #FFFFFF;
+}
+
+.care-pill-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--status-urgent);
+}
+
+.care-spec-pill.active .care-pill-tag {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
 /* Trends layout */
 .trends-layout-grid {
   display: grid;

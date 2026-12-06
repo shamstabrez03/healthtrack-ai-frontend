@@ -13,6 +13,7 @@ import {
   LogOut, 
   Activity,
   Upload,
+  Stethoscope,
   X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -155,6 +156,14 @@ export default function Sidebar({ onOpenUpload, isOpen, onClose }) {
           onClick={handleNavClick}
         >
           <MessageSquare size={20} /> AI Medical Chat
+        </NavLink>
+
+        <NavLink 
+          to="/care" 
+          className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+          onClick={handleNavClick}
+        >
+          <Stethoscope size={20} /> Find Care
         </NavLink>
 
         <NavLink 

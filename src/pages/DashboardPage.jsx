@@ -149,7 +149,17 @@ export default function DashboardPage({ onOpenUpload }) {
           <div className="attention-banner">
             <AlertTriangle size={22} />
             <div style={{ flex: 1 }}>
-              <h4>{attentionItems.length} Result{attentionItems.length > 1 ? 's' : ''} in Latest Report Outside Standard Reference Range</h4>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <h4 style={{ margin: 0 }}>{attentionItems.length} Result{attentionItems.length > 1 ? 's' : ''} in Latest Report Outside Standard Reference Range</h4>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigate('/care')}
+                  style={{ fontSize: '0.75rem', padding: '5px 12px' }}
+                >
+                  <Stethoscope size={13} /> Find Specialist Nearby →
+                </button>
+              </div>
               <p>
                 The following values from your current report differ from standard laboratory target intervals.
                 These are educational markers to discuss with your physician.
@@ -240,6 +250,9 @@ export default function DashboardPage({ onOpenUpload }) {
           )}
         </div>
       )}
+
+      {/* Prominent Care Navigation CTA (Top of Dashboard) */}
+      <CareRecommendationSection patientId={activePatient?.id} hasReports={reports.length > 0} />
 
       {/* Main Grid: Trends & Comparison */}
       <div style={{ marginBottom: '32px' }}>
@@ -360,9 +373,6 @@ export default function DashboardPage({ onOpenUpload }) {
           </div>
         </div>
       </div>
-
-      {/* Recommended Specialists & Nearby Care */}
-      <CareRecommendationSection patientId={activePatient?.id} hasReports={reports.length > 0} />
 
       {/* AI Assistant Callout */}
       <div className="card" style={{ background: 'linear-gradient(135deg, var(--primary-bg) 0%, var(--tertiary-bg) 100%)', border: '1px solid var(--primary-lighter)', padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
