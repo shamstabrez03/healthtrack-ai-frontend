@@ -326,42 +326,45 @@ export default function CareFinderPage() {
         <div className="care-location-bar">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-secondary care-gps-btn"
             onClick={handleUseCurrentLocation}
             disabled={searchingCare}
+            style={{ borderColor: 'var(--primary-lighter)', color: 'var(--primary)', background: 'var(--primary-bg)', whiteSpace: 'nowrap' }}
           >
             {searchingCare ? <Loader2 size={16} className="spinner" /> : <LocateFixed size={16} />}
             Use Current Location
           </button>
 
           <form onSubmit={handleManualSearch} className="care-manual-form">
-            <div style={{ position: 'relative', flex: 1, minWidth: '180px' }}>
-              <MapPin size={15} color="var(--text-muted)" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
+            <div className="care-input-wrap">
+              <MapPin size={15} color="var(--text-muted)" className="care-input-icon" />
               <input
                 type="text"
-                className="form-input"
-                placeholder="Or enter city, area, or pincode (e.g. Indiranagar, Bengaluru)"
+                className="form-input care-control"
+                placeholder="Enter city, area, or pincode (e.g. Indiranagar, Bengaluru)"
                 value={locationInput}
                 onChange={(e) => setLocationInput(e.target.value)}
-                style={{ paddingLeft: '32px' }}
+                style={{ paddingLeft: '34px' }}
               />
             </div>
 
-            <select
-              className="form-input"
-              value={radiusKm}
-              onChange={(e) => setRadiusKm(Number(e.target.value))}
-              style={{ width: 'auto', minWidth: '95px' }}
-              aria-label="Search radius"
-            >
-              <option value={5}>5 km</option>
-              <option value={10}>10 km</option>
-              <option value={25}>25 km</option>
-            </select>
+            <div className="care-action-group">
+              <select
+                className="form-input care-control care-radius-select"
+                value={radiusKm}
+                onChange={(e) => setRadiusKm(Number(e.target.value))}
+                aria-label="Search radius"
+              >
+                <option value={5}>5 km</option>
+                <option value={10}>10 km</option>
+                <option value={25}>25 km</option>
+              </select>
 
-            <button type="submit" className="btn btn-secondary" disabled={searchingCare}>
-              <Search size={15} /> Find Care
-            </button>
+              <button type="submit" className="btn btn-primary care-control care-submit-btn" disabled={searchingCare}>
+                {searchingCare ? <Loader2 size={15} className="spinner" /> : <Search size={15} />}
+                Find Care
+              </button>
+            </div>
           </form>
         </div>
 
