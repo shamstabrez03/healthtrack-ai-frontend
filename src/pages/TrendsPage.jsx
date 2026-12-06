@@ -24,9 +24,10 @@ export default function TrendsPage() {
 
   const [availableTests, setAvailableTests] = useState([]);
   const [selectedTest, setSelectedTest] = useState('');
-  const [period, setPeriod] = useState('1y'); // 3m, 6m, 1y, 3y, all
+  const [period, setPeriod] = useState('all'); // 3m, 6m, 1y, 3y, all
   const [trendData, setTrendData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadingTrend, setLoadingTrend] = useState(false);
   const [testSearch, setTestSearch] = useState('');
 
   // Read ?test= query param if present
@@ -41,6 +42,8 @@ export default function TrendsPage() {
   // Load available tests when patient changes
   useEffect(() => {
     if (activePatient?.id) {
+      setSelectedTest('');
+      setTrendData(null);
       loadAvailableTests();
     }
   }, [activePatient?.id]);
@@ -59,8 +62,8 @@ export default function TrendsPage() {
       const tests = res.data.tests || [];
       setAvailableTests(tests);
 
-      if (!selectedTest && tests.length > 0) {
-        setSelectedTest(tests[0].canonical_name);
+      if (tests.length > 0) {
+        setSelectedTest((prev) => prev || tests[0].canonical_name);
       }
     } catch (err) {
       console.error(err);
@@ -72,14 +75,14 @@ export default function TrendsPage() {
 
   const loadTrendData = async (testName, timePeriod) => {
     try {
-      setLoading(true);
+      setLoadingTrend(true);
       const res = await trendsAPI.getTrend(testName, activePatient.id, timePeriod);
       setTrendData(res.data);
     } catch (err) {
       console.error(err);
       setTrendData(null);
     } finally {
-      setLoading(false);
+      setLoadingTrend(false);
     }
   };
 
@@ -194,13 +197,41 @@ export default function TrendsPage() {
                 )}
               </div>
 
-              <TrendChart 
-                data={trendData?.data_points || []} 
-                refLow={trendData?.reference_low}
-                refHigh={trendData?.reference_high}
-                unit={trendData?.unit || ''}
-                height={320}
-              />
+              {loadingTrend ? (
+                <div style={{ height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', gap: '10px' }}>
+                  <div className="spinner"></div>
+                  <span>Updating {period.toUpperCase()} window...</span>
+                </div>
+              ) : trendData && (trendData.data_points || []).length === 0 && trendData.total_data_points > 0 ? (
+                <div style={{ height: 320, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px', color: 'var(--text-secondary)' }}>
+                  <Calendar size={36} color="var(--text-muted)" style={{ marginBottom: '12px', opacity: 0.6 }} />
+                  <p style={{ fontWeight: 600, marginBottom: '4px' }}>
+                    No records found in the {period.toUpperCase()} window
+                  </p>
+                  <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
+                    {trendData.total_data_points} historical record{trendData.total_data_points > 1 ? 's' : ''} available
+                    {trendData.latest_available_date ? ` (most recent: ${trendData.latest_available_date})` : ''}.
+                  </p>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                    {period !== '1y' && (
+                      <button className="btn btn-secondary btn-sm" onClick={() => setPeriod('1y')}>
+                        View 1Y
+                      </button>
+                    )}
+                    <button className="btn btn-primary btn-sm" onClick={() => setPeriod('all')}>
+                      View ALL ({trendData.total_data_points})
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <TrendChart 
+                  data={trendData?.data_points || []} 
+                  refLow={trendData?.reference_low}
+                  refHigh={trendData?.reference_high}
+                  unit={trendData?.unit || ''}
+                  height={320}
+                />
+              )}
             </div>
 
             {/* Statistical KPI Row */}
@@ -244,7 +275,7 @@ export default function TrendsPage() {
                 <div className="card" style={{ padding: '16px' }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>MIN / MAX / AVG</div>
                   <div style={{ fontSize: '0.875rem', fontWeight: 600, margin: '6px 0' }}>
-                    {trendData.min_value} / {trendData.max_value} / {trendData.avg_value}
+                    {trendData.min_value ?? '—'} / {trendData.max_value ?? '—'} / {trendData.avg_value ?? '—'}
                   </div>
                 </div>
               </div>
