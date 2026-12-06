@@ -189,6 +189,11 @@ export default function TrendsPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                   HISTORICAL TRAJECTORY
+                  {period !== 'all' && trendData?.latest_available_date && (
+                    <span style={{ fontWeight: 400, color: 'var(--text-muted)', marginLeft: '8px', fontSize: '0.75rem' }}>
+                      ({period.toUpperCase()} up to {trendData.latest_available_date})
+                    </span>
+                  )}
                 </span>
                 {trendData?.reference_text && (
                   <span style={{ fontSize: '0.8125rem', color: 'var(--primary)', background: 'var(--primary-bg)', padding: '4px 10px', borderRadius: '20px' }}>
