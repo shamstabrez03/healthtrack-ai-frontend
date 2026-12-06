@@ -7,6 +7,7 @@ import ComparisonView from '../components/ComparisonView';
 import TimelineView from '../components/TimelineView';
 import UrgentAlertBanner from '../components/UrgentAlertBanner';
 import HealthGuidanceCard from '../components/HealthGuidanceCard';
+import CareRecommendationSection from '../components/CareRecommendationSection';
 import { 
   FileText, 
   Activity, 
@@ -359,6 +360,9 @@ export default function DashboardPage({ onOpenUpload }) {
           </div>
         </div>
       </div>
+
+      {/* Recommended Specialists & Nearby Care */}
+      <CareRecommendationSection patientId={activePatient?.id} hasReports={reports.length > 0} />
 
       {/* AI Assistant Callout */}
       <div className="card" style={{ background: 'linear-gradient(135deg, var(--primary-bg) 0%, var(--tertiary-bg) 100%)', border: '1px solid var(--primary-lighter)', padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>

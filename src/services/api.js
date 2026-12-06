@@ -105,4 +105,14 @@ export const guidanceAPI = {
   getForReport: (reportId, patientId) => api.get(`/guidance/report/${reportId}`, { params: { patient_id: patientId } }),
 };
 
+// === Specialist Triage & Nearby Care ===
+export const careAPI = {
+  getTriage: (patientId, reportId = null) => {
+    const params = { patient_id: patientId };
+    if (reportId) params.report_id = reportId;
+    return api.get('/care/triage', { params });
+  },
+  findNearby: (payload) => api.post('/care/nearby', payload),
+};
+
 export default api;
