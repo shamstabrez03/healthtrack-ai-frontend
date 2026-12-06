@@ -7,7 +7,6 @@ import ComparisonView from '../components/ComparisonView';
 import TimelineView from '../components/TimelineView';
 import UrgentAlertBanner from '../components/UrgentAlertBanner';
 import HealthGuidanceCard from '../components/HealthGuidanceCard';
-import CareRecommendationSection from '../components/CareRecommendationSection';
 import { 
   FileText, 
   Activity, 
@@ -18,6 +17,7 @@ import {
   Sparkles, 
   TrendingUp, 
   Stethoscope,
+  MapPin,
   Loader2
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -66,7 +66,10 @@ export default function DashboardPage({ onOpenUpload }) {
 
     try {
       setLoadingGuidance(true);
-      const res = await guidanceAPI.getLatest(activePatient.id);
+      const latestReportId = data?.latest_reports?.[0]?.id;
+      const res = latestReportId
+        ? await guidanceAPI.getForReport(latestReportId, activePatient.id)
+        : await guidanceAPI.getLatest(activePatient.id);
       setGuidance(res.data);
       setShowGuidance(true);
     } catch (err) {
@@ -101,9 +104,18 @@ export default function DashboardPage({ onOpenUpload }) {
           </p>
         </div>
 
-        <button className="btn btn-primary" onClick={onOpenUpload}>
-          <Upload size={16} /> Upload Report
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            className="btn btn-secondary"
+            onClick={() => navigate('/care')}
+            style={{ borderColor: 'var(--primary-lighter)', color: 'var(--primary)', background: 'var(--primary-bg)' }}
+          >
+            <MapPin size={16} /> Find Nearby Doctors & Hospitals
+          </button>
+          <button className="btn btn-primary" onClick={onOpenUpload}>
+            <Upload size={16} /> Upload Report
+          </button>
+        </div>
       </div>
 
       {/* Metric Cards Row */}
@@ -149,17 +161,7 @@ export default function DashboardPage({ onOpenUpload }) {
           <div className="attention-banner">
             <AlertTriangle size={22} />
             <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                <h4 style={{ margin: 0 }}>{attentionItems.length} Result{attentionItems.length > 1 ? 's' : ''} in Latest Report Outside Standard Reference Range</h4>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => navigate('/care')}
-                  style={{ fontSize: '0.75rem', padding: '5px 12px' }}
-                >
-                  <Stethoscope size={13} /> Find Specialist Nearby →
-                </button>
-              </div>
+              <h4>{attentionItems.length} Result{attentionItems.length > 1 ? 's' : ''} in Latest Report Outside Standard Reference Range</h4>
               <p>
                 The following values from your current report differ from standard laboratory target intervals.
                 These are educational markers to discuss with your physician.
@@ -250,9 +252,6 @@ export default function DashboardPage({ onOpenUpload }) {
           )}
         </div>
       )}
-
-      {/* Prominent Care Navigation CTA (Top of Dashboard) */}
-      <CareRecommendationSection patientId={activePatient?.id} hasReports={reports.length > 0} />
 
       {/* Main Grid: Trends & Comparison */}
       <div style={{ marginBottom: '32px' }}>
